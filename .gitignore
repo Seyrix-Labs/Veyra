@@ -1,0 +1,9 @@
+# Local machine audit and benchmark output
+/docs/development/audit.local.md
+/benchmarks/results/
+
+# Build output
+/target/
+/build/
+*.qmlc
+*.jsc

@@ -1,0 +1,7 @@
+# Performance and benchmarking plan
+
+Targets are goals, not measurements: idle CPU below 1% of total CPU capacity; idle shell RSS below 500 MiB; animations follow each output refresh where feasible; minimize and measure gaming overhead; pause wallpaper in fullscreen when appropriate; avoid idle frame generation; configurable efficient telemetry; preserve desktop recovery.
+
+Record hardware/software versions, display mode, power profile, game/scene, run duration, warm-up, and background workload. Compare baseline and Veyra with repeated paired runs. CPU: `pidstat` or `perf stat` sampled over a defined idle interval and normalized to total logical CPU capacity. Memory: process-tree RSS/PSS from `/proc` or `smem`, steady-state and peak. GPU: `nvidia-smi dmon` plus compositor/application telemetry; report sampling limits. Frame time/pacing: capture presentation timestamps where available and report median, p95/p99, missed refreshes, and frame-time plot. Gaming: same benchmark/replay and settings, at least five runs per condition; report mean FPS and 1% low with spread, while controlling for shader compilation and thermal state.
+
+Keep raw results local by default; publish sanitized scripts and methodology, never claim a target met without data. Separate idle, animated, multi-monitor, fullscreen, and game scenarios. Stop wallpaper scheduling when not visible or when fullscreen policy applies.
